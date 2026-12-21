@@ -1,6 +1,6 @@
 {
   "name": "@ai-to-prototype/prototype",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "In-browser variant-picker runtime for ai-to-prototype: renders a carousel toolbar to flip through generated UI component variants via data-aitp-* attributes.",
   "engines": {

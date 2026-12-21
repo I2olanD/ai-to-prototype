@@ -1,6 +1,6 @@
 {
   "name": "@ai-to-prototype/design-token-extractor",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Extract design tokens from any website into W3C DTCG JSON",
   "type": "module",
