@@ -12,7 +12,7 @@ import {
 } from "./jigs";
 import type { Variant, VariantGroup } from "./types";
 
-export const JIG_PANEL_ID = "aitd-jigs";
+export const JIG_PANEL_ID = "aitp-jigs";
 
 const MONO = "11px ui-monospace,SFMono-Regular,Menlo,monospace";
 
@@ -192,7 +192,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /**
- * Live controls for the active variant's `data-aitd-jigs`. Lives outside the
+ * Live controls for the active variant's `data-aitp-jigs`. Lives outside the
  * `[role=toolbar]` element so typing digits into a field never triggers the
  * toolbar's variant-switch shortcuts.
  */
@@ -220,7 +220,7 @@ export function createJigPanel(
 
     variant.jigs.forEach((name, i) => {
       panel.appendChild(
-        buildRow(group, variant, name, `aitd-jig-${i}`, render)
+        buildRow(group, variant, name, `aitp-jig-${i}`, render)
       );
     });
 

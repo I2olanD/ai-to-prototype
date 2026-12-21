@@ -1,7 +1,7 @@
 /**
  * Integration tests for the commander CLI shell (spec 001, T8.2).
  *
- * Each test case spawns the built `dist/cli.js` as a child process via
+ * Each test case spawns the bundle built into the extract-tokens skill as a child process via
  * `spawnSync(process.execPath, ...)` and asserts on exit code + stdout/stderr.
  * The suite pre-builds the package in `beforeAll` so the tests always run
  * against the freshest bundle.
@@ -14,7 +14,7 @@
  */
 
 import { execSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const PACKAGE_DIR = resolve(THIS_DIR, '..', '..');
-const CLI_PATH = resolve(PACKAGE_DIR, 'dist', 'cli.js');
+const SKILL_SCRIPTS_DIR = resolve(PACKAGE_DIR, '..', '..', 'plugin', 'skills', 'extract-tokens', 'scripts');
+const CLI_PATH = resolve(SKILL_SCRIPTS_DIR, 'design-token-extractor.js');
+const SKILL_NODE_MODULES = resolve(SKILL_SCRIPTS_DIR, 'node_modules');
 const FIXTURES_DIR = resolve(PACKAGE_DIR, 'tests', 'fixtures');
 
 const fixturePath = (name: string): string => resolve(FIXTURES_DIR, name);
@@ -54,6 +56,9 @@ describe(
   () => {
     beforeAll(() => {
       execSync('bun run build', { cwd: PACKAGE_DIR, stdio: 'pipe' });
+      if (!existsSync(SKILL_NODE_MODULES)) {
+        symlinkSync(resolve(PACKAGE_DIR, 'node_modules'), SKILL_NODE_MODULES, 'dir');
+      }
     }, 120_000);
 
     it('--help exits 0 with usage text', () => {

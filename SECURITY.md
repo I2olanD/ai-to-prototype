@@ -14,8 +14,8 @@ The following components are in scope for security reports:
 
 - `plugin/skills/prototype/SKILL.md` (generation instructions)
 - `plugin/skills/prototype/references/dom-contract-v1.md` (DOM attribute schema)
-- `prototype.min.js` served from `https://ai-to-design.com`
+- `plugin/skills/prototype/scripts/prototype.min.js` (variant picker runtime)
 
-## SRI Hash Rotation
+## Updates
 
-The plugin pins `prototype.min.js` via a Subresource Integrity hash. When the script is updated, a new plugin version is released with the updated hash. Users should pull plugin updates to stay current.
+`prototype.min.js` ships inside the plugin. When the script is updated, a new plugin version is released with the new file. Users should pull plugin updates to stay current.

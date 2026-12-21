@@ -5,11 +5,11 @@ import { initializeVisibility } from "./switcher";
 import { createToolbar, type ToolbarHandle } from "./toolbar";
 import type { VariantGroup } from "./types";
 
-const CONTAINER = "[data-aitd-variants]";
+const CONTAINER = "[data-aitp-variants]";
 
 // A Map (not WeakMap) because removal handling has to iterate it to find
 // containers that fell out of the document; entries are deleted on unmount.
-// `null` marks a group mounted without a toolbar (`?aitd-toolbar=off`).
+// `null` marks a group mounted without a toolbar (`?aitp-toolbar=off`).
 const mounted = new Map<HTMLElement, ToolbarHandle | null>();
 
 function mountGroup(group: VariantGroup): void {

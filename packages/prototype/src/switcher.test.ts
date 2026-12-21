@@ -43,10 +43,10 @@ describe("initializeVisibility", () => {
     expect(group.variants[2].element.style.display).toBe("none");
   });
 
-  it("sets data-aitd-active on the first variant", () => {
+  it("sets data-aitp-active on the first variant", () => {
     const group = makeGroup(3);
     initializeVisibility(group);
-    expect(group.variants[0].element.hasAttribute("data-aitd-active")).toBe(
+    expect(group.variants[0].element.hasAttribute("data-aitp-active")).toBe(
       true
     );
   });
@@ -67,20 +67,20 @@ describe("switchVariant (transition: none)", () => {
     expect(group.variants[1].element.style.display).not.toBe("none");
   });
 
-  it("sets data-aitd-active on the target variant", () => {
+  it("sets data-aitp-active on the target variant", () => {
     const group = makeGroup(3);
     initializeVisibility(group);
     switchVariant(group, 1);
-    expect(group.variants[1].element.hasAttribute("data-aitd-active")).toBe(
+    expect(group.variants[1].element.hasAttribute("data-aitp-active")).toBe(
       true
     );
   });
 
-  it("removes data-aitd-active from the previous variant", () => {
+  it("removes data-aitp-active from the previous variant", () => {
     const group = makeGroup(3);
     initializeVisibility(group);
     switchVariant(group, 1);
-    expect(group.variants[0].element.hasAttribute("data-aitd-active")).toBe(
+    expect(group.variants[0].element.hasAttribute("data-aitp-active")).toBe(
       false
     );
   });
@@ -96,7 +96,7 @@ describe("switchVariant (transition: none)", () => {
     const group = makeGroup(3);
     initializeVisibility(group);
     switchVariant(group, 0);
-    expect(group.variants[0].element.hasAttribute("data-aitd-active")).toBe(
+    expect(group.variants[0].element.hasAttribute("data-aitp-active")).toBe(
       true
     );
     expect(group.activeIndex).toBe(0);
@@ -162,7 +162,7 @@ describe("initializeVisibility with a start index", () => {
     const group = makeGroup(3);
     initializeVisibility(group, 2);
     expect(group.activeIndex).toBe(2);
-    expect(group.variants[2].element.hasAttribute("data-aitd-active")).toBe(
+    expect(group.variants[2].element.hasAttribute("data-aitp-active")).toBe(
       true
     );
     expect(group.variants[0].element.style.display).toBe("none");

@@ -1,14 +1,8 @@
 {
-  "name": "@ai.to.design/prototype",
+  "name": "@ai-to-prototype/prototype",
   "version": "1.7.0",
-  "description": "In-browser variant-picker runtime for ai.to.prototype: renders a carousel toolbar to flip through generated UI component variants via data-aitd-* attributes.",
-  "main": "dist/prototype.min.js",
-  "unpkg": "dist/prototype.min.js",
-  "jsdelivr": "dist/prototype.min.js",
-  "files": [
-    "dist",
-    "skill"
-  ],
+  "private": true,
+  "description": "In-browser variant-picker runtime for ai-to-prototype: renders a carousel toolbar to flip through generated UI component variants via data-aitp-* attributes.",
   "engines": {
     "node": ">=22"
   },
@@ -16,20 +10,14 @@
     "build": "vite build",
     "dev": "vite build --watch",
     "demo": "vite build && open demo/index.html",
-    "serve": "vite build && bunx serve . -p 3333",
-    "clean": "rm -rf dist",
+    "serve": "vite build && bunx serve ../.. -p 3333",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --error-on-warnings src",
     "lint:fix": "biome check --write src",
     "format": "biome format --write src",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "prepublishOnly": "bun run build && bun run bundle-skill",
-    "bundle-skill": "rm -rf skill && cp -R ../../plugin/skills/prototype skill"
-  },
-  "publishConfig": {
-    "access": "public"
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.2",
@@ -50,11 +38,11 @@
   "author": "Roland Wallner",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/I2olanD/ai.to.prototype.git",
+    "url": "git+https://github.com/I2olanD/ai-to-prototype.git",
     "directory": "packages/prototype"
   },
-  "homepage": "https://github.com/I2olanD/ai.to.prototype/tree/main/packages/prototype#readme",
+  "homepage": "https://github.com/I2olanD/ai-to-prototype/tree/main/packages/prototype#readme",
   "bugs": {
-    "url": "https://github.com/I2olanD/ai.to.prototype/issues"
+    "url": "https://github.com/I2olanD/ai-to-prototype/issues"
   }
 }

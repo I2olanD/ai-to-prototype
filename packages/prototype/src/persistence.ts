@@ -1,9 +1,9 @@
 import type { Variant, VariantGroup } from "./types";
 
-const QUERY_PARAM = "aitd";
+const QUERY_PARAM = "aitp";
 
 function storageKey(groupId: string): string {
-  return `aitd:${location.pathname}:${groupId}`;
+  return `aitp:${location.pathname}:${groupId}`;
 }
 
 export function readStorage(key: string): string | null {
@@ -23,11 +23,11 @@ export function writeStorage(key: string, value: string | null): void {
   }
 }
 
-/** `?aitd-toolbar=off` applies the selection without mounting toolbars, so
+/** `?aitp-toolbar=off` applies the selection without mounting toolbars, so
  * screenshots show the variant unobstructed. */
 export function isToolbarDisabled(): boolean {
   try {
-    return new URLSearchParams(location.search).get("aitd-toolbar") === "off";
+    return new URLSearchParams(location.search).get("aitp-toolbar") === "off";
   } catch {
     return false;
   }
@@ -45,8 +45,8 @@ function readQueryIndex(): number | null {
 }
 
 /**
- * Picks the variant to show first: `?aitd=<n>` (matched against the
- * `data-aitd-variant` value) wins, then the label remembered for this group in
+ * Picks the variant to show first: `?aitp=<n>` (matched against the
+ * `data-aitp-variant` value) wins, then the label remembered for this group in
  * sessionStorage, then the first variant. Matching the stored label rather
  * than a position keeps the choice stable when variants are reordered.
  */

@@ -44,15 +44,15 @@ describe("resolveInitialIndex", () => {
     expect(resolveInitialIndex(footer)).toBe(0);
   });
 
-  it("?aitd=<n> wins over storage and matches the data-aitd-variant value", () => {
+  it("?aitp=<n> wins over storage and matches the data-aitp-variant value", () => {
     const group = makeGroup(["A", "B", "C"]);
     rememberSelection(group, group.variants[1]);
-    window.history.replaceState(null, "", "/?aitd=3");
+    window.history.replaceState(null, "", "/?aitp=3");
     expect(resolveInitialIndex(group)).toBe(2);
   });
 
-  it("ignores an out-of-range ?aitd value", () => {
-    window.history.replaceState(null, "", "/?aitd=9");
+  it("ignores an out-of-range ?aitp value", () => {
+    window.history.replaceState(null, "", "/?aitp=9");
     expect(resolveInitialIndex(makeGroup(["A", "B"]))).toBe(0);
   });
 

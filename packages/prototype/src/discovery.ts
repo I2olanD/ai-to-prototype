@@ -8,29 +8,29 @@ let idCounter = 0;
 // it) survives reloads and HMR re-mounts; the counter only covers detached nodes.
 function generateId(container: HTMLElement): string {
   const position = Array.from(
-    document.querySelectorAll("[data-aitd-variants]")
+    document.querySelectorAll("[data-aitp-variants]")
   ).indexOf(container);
-  if (position !== -1) return `aitd-group-${position + 1}`;
+  if (position !== -1) return `aitp-group-${position + 1}`;
   idCounter += 1;
-  return `aitd-detached-${idCounter}`;
+  return `aitp-detached-${idCounter}`;
 }
 
 function parseVariant(element: HTMLElement): Variant | null {
-  const raw = element.getAttribute("data-aitd-variant");
+  const raw = element.getAttribute("data-aitp-variant");
   if (raw === null) return null;
 
   const index = parseInt(raw, 10);
   if (Number.isNaN(index)) return null;
 
-  const label = element.getAttribute("data-aitd-label") ?? `Variant ${index}`;
-  const description = element.getAttribute("data-aitd-description");
-  const jigs = parseJigNames(element.getAttribute("data-aitd-jigs"));
+  const label = element.getAttribute("data-aitp-label") ?? `Variant ${index}`;
+  const description = element.getAttribute("data-aitp-description");
+  const jigs = parseJigNames(element.getAttribute("data-aitp-jigs"));
 
   return { element, index, label, description, jigs };
 }
 
 function parseVariantGroup(container: HTMLElement): VariantGroup {
-  const rawId = container.getAttribute("data-aitd-variants");
+  const rawId = container.getAttribute("data-aitp-variants");
   const id = rawId !== null && rawId.length > 0 ? rawId : generateId(container);
 
   const variants: Variant[] = [];
@@ -54,7 +54,7 @@ function parseVariantGroup(container: HTMLElement): VariantGroup {
 
 export function discoverVariantGroups(): VariantGroup[] {
   const containers = document.querySelectorAll<HTMLElement>(
-    "[data-aitd-variants]"
+    "[data-aitp-variants]"
   );
   return Array.from(containers).map(parseVariantGroup);
 }

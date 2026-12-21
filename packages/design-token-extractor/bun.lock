@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@ai.to.design/design-token-extractor",
+      "name": "@ai-to-prototype/design-token-extractor",
       "dependencies": {
         "commander": "^15.0.0",
         "ora": "^9.4.1",

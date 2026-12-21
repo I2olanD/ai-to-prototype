@@ -4,7 +4,7 @@ export function extractCleanHtml(element: HTMLElement): string {
   const clone = element.cloneNode(true) as HTMLElement;
   for (const el of [clone, ...clone.querySelectorAll<HTMLElement>("*")]) {
     for (const attr of [...el.attributes]) {
-      if (attr.name.startsWith("data-aitd-")) el.removeAttribute(attr.name);
+      if (attr.name.startsWith("data-aitp-")) el.removeAttribute(attr.name);
     }
   }
   return clone.innerHTML;
@@ -32,7 +32,7 @@ function buildPanel(html: string, config: VariantGroup["config"]): HTMLElement {
   if (config.branding) {
     const brand = document.createElement("span");
     brand.className = "source-branding";
-    brand.textContent = "Generated with ai.to.design";
+    brand.textContent = "Generated with ai-to-prototype";
     footer.appendChild(brand);
   }
 

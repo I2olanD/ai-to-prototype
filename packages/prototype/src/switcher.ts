@@ -11,9 +11,9 @@ export function initializeVisibility(
     const variant = group.variants[i];
     if (i === startIndex) {
       variant.element.style.display = "";
-      variant.element.setAttribute("data-aitd-active", "");
+      variant.element.setAttribute("data-aitp-active", "");
     } else {
-      variant.element.removeAttribute("data-aitd-active");
+      variant.element.removeAttribute("data-aitp-active");
       variant.element.style.setProperty("display", "none", "important");
     }
   }
@@ -34,8 +34,8 @@ export function switchVariant(
   const prev = group.variants[group.activeIndex];
   const next = group.variants[targetIndex];
 
-  prev.element.removeAttribute("data-aitd-active");
-  next.element.setAttribute("data-aitd-active", "");
+  prev.element.removeAttribute("data-aitp-active");
+  next.element.setAttribute("data-aitp-active", "");
   group.activeIndex = targetIndex;
 
   if (shouldAnimate(group.config)) {

@@ -2,7 +2,7 @@ import { jigStorageKey, readStorage, writeStorage } from "./persistence";
 import type { Variant, VariantGroup } from "./types";
 
 // Jigs are live controls for CSS custom properties a variant exposes via
-// `data-aitd-jigs`. Values are written as inline custom properties on the
+// `data-aitp-jigs`. Values are written as inline custom properties on the
 // variant element, so everything using `var(--…)` inside it updates at once,
 // whatever produced the markup (plain CSS, Tailwind arbitrary values, modules).
 

@@ -1,14 +1,9 @@
 {
-  "name": "@ai.to.design/design-token-extractor",
+  "name": "@ai-to-prototype/design-token-extractor",
   "version": "1.7.0",
+  "private": true,
   "description": "Extract design tokens from any website into W3C DTCG JSON",
   "type": "module",
-  "bin": {
-    "design-token-extractor": "dist/cli.js"
-  },
-  "files": [
-    "dist"
-  ],
   "engines": {
     "node": ">=18"
   },
@@ -18,11 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint src/",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "bun run build"
-  },
-  "publishConfig": {
-    "access": "public"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "commander": "^15.0.0",
@@ -54,11 +45,11 @@
   "author": "Roland Wallner",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/I2olanD/ai.to.prototype.git",
+    "url": "git+https://github.com/I2olanD/ai-to-prototype.git",
     "directory": "packages/design-token-extractor"
   },
-  "homepage": "https://github.com/I2olanD/ai.to.prototype/tree/main/packages/design-token-extractor#readme",
+  "homepage": "https://github.com/I2olanD/ai-to-prototype/tree/main/packages/design-token-extractor#readme",
   "bugs": {
-    "url": "https://github.com/I2olanD/ai.to.prototype/issues"
+    "url": "https://github.com/I2olanD/ai-to-prototype/issues"
   }
 }

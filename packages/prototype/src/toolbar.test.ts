@@ -45,14 +45,14 @@ describe("createToolbar", () => {
   it("stacks toolbars for the same position in one dock", () => {
     const a = createToolbar(makeGroup(2));
     const b = createToolbar(makeGroup(3));
-    expect(document.querySelectorAll("[data-aitd-dock]")).toHaveLength(1);
+    expect(document.querySelectorAll("[data-aitp-dock]")).toHaveLength(1);
     expect(a.host.parentElement).toBe(b.host.parentElement);
   });
 
   it("uses a separate dock per position", () => {
     createToolbar(makeGroup(2));
     createToolbar(makeGroup(2, { position: "top-center" }));
-    expect(document.querySelectorAll("[data-aitd-dock]")).toHaveLength(2);
+    expect(document.querySelectorAll("[data-aitp-dock]")).toHaveLength(2);
   });
 
   it("destroy removes the host and the emptied dock", () => {
@@ -60,9 +60,9 @@ describe("createToolbar", () => {
     const b = createToolbar(makeGroup(2));
     a.destroy();
     expect(a.host.isConnected).toBe(false);
-    expect(document.querySelector("[data-aitd-dock]")).not.toBeNull();
+    expect(document.querySelector("[data-aitp-dock]")).not.toBeNull();
     b.destroy();
-    expect(document.querySelector("[data-aitd-dock]")).toBeNull();
+    expect(document.querySelector("[data-aitp-dock]")).toBeNull();
   });
 
   it("shows the variant description as the label title", () => {
