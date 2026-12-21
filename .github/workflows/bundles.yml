@@ -1,0 +1,42 @@
+name: Bundles
+
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'plugin/skills/*/scripts/**'
+      - '.github/workflows/bundles.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Build prototype into the skill
+        working-directory: packages/prototype
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Build CLI into the skill
+        working-directory: packages/design-token-extractor
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Fail if the committed bundles are stale
+        run: |
+          if ! git diff --exit-code --stat -- plugin/skills/prototype/scripts plugin/skills/extract-tokens/scripts; then
+            echo "::error::The bundles in plugin/skills/*/scripts do not match the sources. Run 'bun run build' in packages/prototype and packages/design-token-extractor, then commit the result."
+            exit 1
+          fi

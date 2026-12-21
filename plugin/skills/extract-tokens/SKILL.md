@@ -26,15 +26,17 @@ Extract design tokens from a rendered page (URL or local HTML file) and write th
 
 The CLI ships with this skill at `scripts/design-token-extractor.js` (relative to this skill's directory; if it is not known, find the file by searching for `skills/extract-tokens/scripts/design-token-extractor.js`). It needs Node.js >= 18 and Playwright, which is not shipped with the skill.
 
-**Check that Playwright is installed** in the skill's `scripts/` folder before doing anything else:
+**Check that the pinned Playwright version is installed** in the skill's `scripts/` folder before doing anything else:
 
 ```bash
 SCRIPTS="<skill directory>/scripts"
-test -d "$SCRIPTS/node_modules/playwright" && echo installed || echo missing
+PINNED=$(node -p "require('$SCRIPTS/package.json').dependencies.playwright")
+INSTALLED=$(node -p "require('$SCRIPTS/node_modules/playwright/package.json').version" 2>/dev/null)
+[ "$PINNED" = "$INSTALLED" ] && echo installed || echo "missing (pinned $PINNED, installed ${INSTALLED:-none})"
 ```
 
 - If `installed`: proceed.
-- If `missing`: tell the user that the first run downloads Playwright from npm and Chromium (~200 MB, one-time), and ask before running:
+- If `missing`: tell the user that this downloads Playwright from npm and the matching Chromium (~200 MB on first use, again after a plugin update that changes the pinned version), and ask before running:
 
   ```bash
   npm install --prefix "$SCRIPTS" --no-package-lock --no-audit --no-fund
