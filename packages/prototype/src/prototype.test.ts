@@ -12,16 +12,16 @@ function flush(): Promise<void> {
 }
 
 function toolbarCount(): number {
-  return document.querySelectorAll("[data-aitd-dock] > *").length;
+  return document.querySelectorAll("[data-aitp-dock] > *").length;
 }
 
 function makeVariantHtml(count: number): string {
   const variants = Array.from(
     { length: count },
     (_, i) =>
-      `<div data-aitd-variant="${i + 1}" data-aitd-label="Variant ${i + 1}">Content ${i + 1}</div>`
+      `<div data-aitp-variant="${i + 1}" data-aitp-label="Variant ${i + 1}">Content ${i + 1}</div>`
   ).join("");
-  return `<div data-aitd-variants>${variants}</div>`;
+  return `<div data-aitp-variants>${variants}</div>`;
 }
 
 describe("init", () => {
@@ -29,8 +29,8 @@ describe("init", () => {
     document.body.innerHTML = makeVariantHtml(3);
     init();
 
-    const variants = document.querySelectorAll("[data-aitd-variant]");
-    expect(variants[0].getAttribute("data-aitd-active")).toBe("");
+    const variants = document.querySelectorAll("[data-aitp-variant]");
+    expect(variants[0].getAttribute("data-aitp-active")).toBe("");
     expect((variants[1] as HTMLElement).style.display).toBe("none");
     expect((variants[2] as HTMLElement).style.display).toBe("none");
   });
@@ -40,25 +40,25 @@ describe("init", () => {
     init();
 
     const variant = document.querySelector(
-      "[data-aitd-variant]"
+      "[data-aitp-variant]"
     ) as HTMLElement;
-    expect(variant.hasAttribute("data-aitd-active")).toBe(false);
+    expect(variant.hasAttribute("data-aitp-active")).toBe(false);
   });
 
   it("initializes all groups with 2+ variants", () => {
     document.body.innerHTML = makeVariantHtml(2) + makeVariantHtml(3);
     init();
 
-    const groups = document.querySelectorAll("[data-aitd-variants]");
+    const groups = document.querySelectorAll("[data-aitp-variants]");
     const firstOfGroup1 = groups[0].querySelector(
-      "[data-aitd-variant]"
+      "[data-aitp-variant]"
     ) as HTMLElement;
     const firstOfGroup2 = groups[1].querySelector(
-      "[data-aitd-variant]"
+      "[data-aitp-variant]"
     ) as HTMLElement;
 
-    expect(firstOfGroup1.hasAttribute("data-aitd-active")).toBe(true);
-    expect(firstOfGroup2.hasAttribute("data-aitd-active")).toBe(true);
+    expect(firstOfGroup1.hasAttribute("data-aitp-active")).toBe(true);
+    expect(firstOfGroup2.hasAttribute("data-aitp-active")).toBe(true);
   });
 
   it("does nothing when no variant containers exist", () => {
@@ -76,28 +76,28 @@ describe("init", () => {
   it("stacks toolbars of multiple groups in one dock", () => {
     document.body.innerHTML = makeVariantHtml(2) + makeVariantHtml(3);
     init();
-    expect(document.querySelectorAll("[data-aitd-dock]")).toHaveLength(1);
+    expect(document.querySelectorAll("[data-aitp-dock]")).toHaveLength(1);
     expect(toolbarCount()).toBe(2);
   });
 
-  it("restores the variant from ?aitd=<n>", () => {
-    window.history.replaceState(null, "", "/?aitd=2");
+  it("restores the variant from ?aitp=<n>", () => {
+    window.history.replaceState(null, "", "/?aitp=2");
     document.body.innerHTML = makeVariantHtml(3);
     init();
-    const variants = document.querySelectorAll("[data-aitd-variant]");
-    expect(variants[1].hasAttribute("data-aitd-active")).toBe(true);
+    const variants = document.querySelectorAll("[data-aitp-variant]");
+    expect(variants[1].hasAttribute("data-aitp-active")).toBe(true);
     expect((variants[0] as HTMLElement).style.display).toBe("none");
   });
 });
 
-describe("?aitd-toolbar=off", () => {
+describe("?aitp-toolbar=off", () => {
   it("applies the selection without mounting a toolbar", () => {
-    window.history.replaceState(null, "", "/?aitd=2&aitd-toolbar=off");
+    window.history.replaceState(null, "", "/?aitp=2&aitp-toolbar=off");
     document.body.innerHTML = makeVariantHtml(3);
     init();
-    expect(document.querySelector("[data-aitd-dock]")).toBeNull();
-    const variants = document.querySelectorAll("[data-aitd-variant]");
-    expect(variants[1].hasAttribute("data-aitd-active")).toBe(true);
+    expect(document.querySelector("[data-aitp-dock]")).toBeNull();
+    const variants = document.querySelectorAll("[data-aitp-variant]");
+    expect(variants[1].hasAttribute("data-aitp-active")).toBe(true);
   });
 });
 
@@ -117,11 +117,11 @@ describe("mutation observer", () => {
     expect(toolbarCount()).toBe(0);
 
     const container = document.querySelector(
-      "[data-aitd-variants]"
+      "[data-aitp-variants]"
     ) as HTMLElement;
     const second = document.createElement("div");
-    second.setAttribute("data-aitd-variant", "2");
-    second.setAttribute("data-aitd-label", "Variant 2");
+    second.setAttribute("data-aitp-variant", "2");
+    second.setAttribute("data-aitp-label", "Variant 2");
     container.appendChild(second);
     await flush();
     expect(toolbarCount()).toBe(1);
@@ -140,11 +140,11 @@ describe("mutation observer", () => {
     document.body.innerHTML = `<main>${makeVariantHtml(3)}</main>`;
     init();
     const main = document.querySelector("main") as HTMLElement;
-    const group = main.querySelector("[data-aitd-variants]") as HTMLElement;
-    const variants = group.querySelectorAll("[data-aitd-variant]");
+    const group = main.querySelector("[data-aitp-variants]") as HTMLElement;
+    const variants = group.querySelectorAll("[data-aitp-variant]");
     // Simulate the user having picked variant 2 before the reload.
     window.sessionStorage.setItem(
-      `aitd:${location.pathname}:aitd-group-1`,
+      `aitp:${location.pathname}:aitp-group-1`,
       "Variant 2"
     );
     expect(variants.length).toBe(3);
@@ -153,8 +153,8 @@ describe("mutation observer", () => {
     await flush();
 
     expect(toolbarCount()).toBe(1);
-    const fresh = main.querySelectorAll("[data-aitd-variant]");
-    expect(fresh[1].hasAttribute("data-aitd-active")).toBe(true);
+    const fresh = main.querySelectorAll("[data-aitp-variant]");
+    expect(fresh[1].hasAttribute("data-aitp-active")).toBe(true);
     expect((fresh[0] as HTMLElement).style.display).toBe("none");
   });
 
@@ -162,7 +162,7 @@ describe("mutation observer", () => {
     document.body.innerHTML = makeVariantHtml(2);
     init();
     const container = document.querySelector(
-      "[data-aitd-variants]"
+      "[data-aitp-variants]"
     ) as HTMLElement;
     const replacement = document.createElement("div");
     replacement.innerHTML = makeVariantHtml(3);
@@ -172,7 +172,7 @@ describe("mutation observer", () => {
 
     expect(toolbarCount()).toBe(1);
     const hidden = Array.from(
-      container.querySelectorAll<HTMLElement>("[data-aitd-variant]")
+      container.querySelectorAll<HTMLElement>("[data-aitp-variant]")
     ).filter((v) => v.style.display === "none");
     expect(hidden).toHaveLength(2);
   });

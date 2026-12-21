@@ -4,9 +4,18 @@ A one-command CLI that extracts a W3C DTCG-compatible design token set from any 
 
 ## Install
 
+The CLI is not published to npm. `bun run build` writes it to `plugin/skills/extract-tokens/scripts/design-token-extractor.js`, with a `package.json` there that pins the Playwright version it was built against. Playwright is not bundled:
+
 ```bash
-npm i -g @ai.to.design/design-token-extractor
-npx playwright install chromium
+# 1. Install Playwright next to the bundled CLI (Node.js >= 18 required)
+cd plugin/skills/extract-tokens/scripts
+npm install --no-package-lock
+
+# 2. Install the headless browser (one-time, ~200 MB)
+node node_modules/playwright/cli.js install chromium
+
+# 3. Make the CLI callable by name
+alias design-token-extractor="node $PWD/design-token-extractor.js"
 ```
 
 Requires Node.js >= 18. The Chromium download is a one-time ~200 MB.

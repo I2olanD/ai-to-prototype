@@ -3,7 +3,7 @@ export interface Variant {
   index: number;
   label: string;
   description: string | null;
-  /** CSS custom properties exposed as live controls (`data-aitd-jigs`). */
+  /** CSS custom properties exposed as live controls (`data-aitp-jigs`). */
   jigs: string[];
 }
 
@@ -40,10 +40,10 @@ const VALID_POSITIONS = [
 
 export function parseConfig(container: HTMLElement): PickerConfig {
   const raw = {
-    transition: container.getAttribute("data-aitd-transition"),
-    theme: container.getAttribute("data-aitd-theme"),
-    branding: container.getAttribute("data-aitd-branding"),
-    position: container.getAttribute("data-aitd-position")
+    transition: container.getAttribute("data-aitp-transition"),
+    theme: container.getAttribute("data-aitp-theme"),
+    branding: container.getAttribute("data-aitp-branding"),
+    position: container.getAttribute("data-aitp-position")
   };
 
   const transition = VALID_TRANSITIONS.includes(

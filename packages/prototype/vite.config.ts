@@ -7,7 +7,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, "src/prototype.ts"),
       formats: ["iife"],
-      name: "aitdPrototype",
+      name: "aitpPrototype",
       fileName: () => "prototype.min.js"
     },
     rollupOptions: {
@@ -15,6 +15,7 @@ export default defineConfig({
         manualChunks: undefined
       }
     },
-    outDir: resolve(__dirname, "dist")
+    outDir: resolve(__dirname, "../../plugin/skills/prototype/scripts"),
+    emptyOutDir: true
   }
 });

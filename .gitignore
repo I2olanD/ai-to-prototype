@@ -15,3 +15,5 @@ credentials.json
 
 # Logs
 *.log
+
+plugin/skills/extract-tokens/scripts/node_modules

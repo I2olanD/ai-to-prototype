@@ -6,7 +6,7 @@ argument-hint: "[component description] [--variants N] [--style direction] [--fr
 license: MIT
 metadata:
   contract-version: "1.0"
-  author: ai.to.design
+  author: ai-to-prototype
 ---
 
 # Prototype
@@ -46,7 +46,7 @@ Before writing any code, decide what makes each variant different and print it a
 | 2 | Split Media | 50/50 image + copy | balanced | image first | warm, photographic |
 
 - No two variants may share the same **layout structure**. If you run out of genuinely different structures, generate fewer variants and say so.
-- The **Label** column becomes each variant's `data-aitd-label`.
+- The **Label** column becomes each variant's `data-aitp-label`.
 - Print the plan and continue straight to generation. Don't wait for approval; the user reacts to the rendered variants, not the table.
 
 ## Generation Rules
@@ -61,10 +61,10 @@ Generate the requested number of visually distinct prototypes. Follow all attrib
 
 4. **Production quality**: Every variant should be something a developer could ship. Proper semantic HTML, accessible markup, thoughtful spacing.
 
-5. **Jigs (live tuning)**: Every variant exposes 3–8 of its key design values as CSS custom properties listed in `data-aitd-jigs`, so the user can adjust them in the browser and see changes immediately (see [DOM Contract v1](references/dom-contract-v1.md#jigs-optional-per-variant)):
+5. **Jigs (live tuning)**: Every variant exposes 3–8 of its key design values as CSS custom properties listed in `data-aitp-jigs`, so the user can adjust them in the browser and see changes immediately (see [DOM Contract v1](references/dom-contract-v1.md#jigs-optional-per-variant)):
    - Always include the accent or surface color, the main spacing (gap or padding), and the corner radius.
    - If the component animates, always add duration and easing, plus the distance, scale, or delay the motion uses.
-   - Prefix the names per variant (`--v1-accent`, `--v2-dur`), declare them **on the variant element** (`[data-aitd-variant="1"] { --v1-dur: 240ms; }` in a scoped `<style>`, or `style={{ "--v1-dur": "240ms" }}` in JSX), and read them with `var()` everywhere they're used, including Tailwind arbitrary values like `duration-[var(--v1-dur)]` or `bg-[var(--v1-accent)]`.
+   - Prefix the names per variant (`--v1-accent`, `--v2-dur`), declare them **on the variant element** (`[data-aitp-variant="1"] { --v1-dur: 240ms; }` in a scoped `<style>`, or `style={{ "--v1-dur": "240ms" }}` in JSX), and read them with `var()` everywhere they're used, including Tailwind arbitrary values like `duration-[var(--v1-dur)]` or `bg-[var(--v1-accent)]`.
    - Use plain values the picker can offer controls for: `ms`/`s` times, `px`/`rem` lengths, hex colors, unitless numbers, and `cubic-bezier()` or keyword easings.
    - Keep `prefers-reduced-motion` handling for any animation.
 
@@ -72,7 +72,7 @@ Generate the requested number of visually distinct prototypes. Follow all attrib
 
 ## Output Format
 
-Build the prototype **natively in the project's framework**. The variant picker script discovers variants via `data-aitd-*` attributes (see [DOM Contract v1](references/dom-contract-v1.md)).
+Build the prototype **natively in the project's framework**. The variant picker script discovers variants via `data-aitp-*` attributes (see [DOM Contract v1](references/dom-contract-v1.md)).
 
 **Where to place the prototype:**
 
@@ -93,16 +93,22 @@ Build the prototype **natively in the project's framework**. The variant picker 
 
 **Variant picker script (required):**
 
-Every prototype MUST include the variant picker script (`https://ai-to-design.com/runtime/1.7.0/prototype.min.js`) as the LAST element after the variants container, with a Subresource Integrity hash. Without it, the toolbar won't appear.
+Every prototype MUST load the variant picker script as the LAST element after the variants container. Without it, the toolbar won't appear.
 
-| Framework        | Script tag                                                                                                                                                                                                                         |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Next.js          | `<Script src="https://ai-to-design.com/runtime/1.7.0/prototype.min.js" integrity="sha384-a+WNjccfHG7OOsJY7mkexKLMN5WDN+i7b9CaKOqRCG5FOMF+2o0gkBELeFGaekqo" crossOrigin="anonymous" strategy="afterInteractive" />` (import from `next/script`)   |
-| React (Vite/CRA) | `<script src="https://ai-to-design.com/runtime/1.7.0/prototype.min.js" integrity="sha384-a+WNjccfHG7OOsJY7mkexKLMN5WDN+i7b9CaKOqRCG5FOMF+2o0gkBELeFGaekqo" crossorigin="anonymous"></script>` in `index.html`, or use a `useEffect` to inject it |
-| Vue/Svelte/Astro | `<script src="https://ai-to-design.com/runtime/1.7.0/prototype.min.js" integrity="sha384-a+WNjccfHG7OOsJY7mkexKLMN5WDN+i7b9CaKOqRCG5FOMF+2o0gkBELeFGaekqo" crossorigin="anonymous"></script>` in the component or page                           |
-| Plain HTML       | `<script src="https://ai-to-design.com/runtime/1.7.0/prototype.min.js" integrity="sha384-a+WNjccfHG7OOsJY7mkexKLMN5WDN+i7b9CaKOqRCG5FOMF+2o0gkBELeFGaekqo" crossorigin="anonymous"></script>` before `</body>`                                   |
+The script ships with this skill at `scripts/prototype.min.js` (relative to this skill's directory). Copy it into the project so the page loads it from its own origin:
 
-**Content Security Policy:** If the project uses a CSP header, add `https://ai-to-design.com` to `script-src`. Remove it again after finalizing (step removes the script tag).
+| Framework | Copy to | Script tag |
+| --------- | ------- | ---------- |
+| Next.js | `public/aitp-prototype.min.js` | `<Script src="/aitp-prototype.min.js" strategy="afterInteractive" />` (import from `next/script`) |
+| React (Vite/CRA), Vue/Nuxt, Astro | `public/aitp-prototype.min.js` | `<script src="/aitp-prototype.min.js"></script>` in `index.html`, the component or the page |
+| SvelteKit | `static/aitp-prototype.min.js` | `<script src="/aitp-prototype.min.js"></script>` in the page |
+| Plain HTML | `aitp-prototype.min.js` next to the HTML file | `<script src="aitp-prototype.min.js"></script>` before `</body>` |
+
+```bash
+cp "<skill directory>/scripts/prototype.min.js" public/aitp-prototype.min.js
+```
+
+If the skill directory is not known, find the file by searching for `skills/prototype/scripts/prototype.min.js`. If the project uses a static directory other than the one above, copy the file there and use the matching path.
 
 ### Framework example (Next.js + Tailwind)
 
@@ -112,20 +118,15 @@ import Script from "next/script";
 export default function PrototypeHeroSection() {
   return (
     <>
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="Minimal">
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="Minimal">
           {/* variant 1 — native JSX + Tailwind */}
         </div>
-        <div data-aitd-variant="2" data-aitd-label="Split Layout">
+        <div data-aitp-variant="2" data-aitp-label="Split Layout">
           {/* variant 2 — native JSX + Tailwind */}
         </div>
       </div>
-      <Script
-        src="https://ai-to-design.com/runtime/1.7.0/prototype.min.js"
-        integrity="sha384-a+WNjccfHG7OOsJY7mkexKLMN5WDN+i7b9CaKOqRCG5FOMF+2o0gkBELeFGaekqo"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
+      <Script src="/aitp-prototype.min.js" strategy="afterInteractive" />
     </>
   );
 }
@@ -133,13 +134,13 @@ export default function PrototypeHeroSection() {
 
 ### Plain HTML fallback
 
-When no framework is detected, generate a standalone HTML file with a minimal CSS reset (`box-sizing: border-box`, system font stack, `img { max-width: 100% }`), the variant container per [DOM Contract v1](references/dom-contract-v1.md), and the picker script (with SRI hash) before `</body>`.
+When no framework is detected, generate a standalone HTML file with `<meta charset="utf-8">`, a minimal CSS reset (`box-sizing: border-box`, system font stack, `img { max-width: 100% }`), the variant container per [DOM Contract v1](references/dom-contract-v1.md), and the picker script, copied next to the HTML file, before `</body>`.
 
 ## Save & Preview
 
 Tell the user the file path and the URL to open (dev server route, or the HTML file path).
 
-The picker remembers the selected variant per page for the browser session, so reloads and hot reloads stay on the variant being reviewed. `?aitd=<n>` in the URL opens variant `n` directly, which is useful for sharing a link to a specific variant.
+The picker remembers the selected variant per page for the browser session, so reloads and hot reloads stay on the variant being reviewed. `?aitp=<n>` in the URL opens variant `n` directly, which is useful for sharing a link to a specific variant.
 
 ## Verify Visually
 
@@ -149,11 +150,11 @@ Look at what you built before handing it over. This is best effort: if you can't
 2. For every variant `n`, take a mobile and a desktop screenshot. Playwright is already installed if the user has run `/extract-tokens`; otherwise `npx playwright install chromium` is a one-time ~200 MB download, so ask first.
 
    ```bash
-   npx playwright screenshot --viewport-size=375,812 --full-page --wait-for-timeout=1000 "<url>?aitd=<n>&aitd-toolbar=off" .prototype-shots/v<n>-mobile.png
-   npx playwright screenshot --viewport-size=1280,800 --full-page --wait-for-timeout=1000 "<url>?aitd=<n>&aitd-toolbar=off" .prototype-shots/v<n>-desktop.png
+   npx playwright screenshot --viewport-size=375,812 --full-page --wait-for-timeout=1000 "<url>?aitp=<n>&aitp-toolbar=off" .prototype-shots/v<n>-mobile.png
+   npx playwright screenshot --viewport-size=1280,800 --full-page --wait-for-timeout=1000 "<url>?aitp=<n>&aitp-toolbar=off" .prototype-shots/v<n>-desktop.png
    ```
 
-   `aitd-toolbar=off` hides the picker so it doesn't cover the variant. If the URL already has a query string, append the parameters with `&`. If a browser automation tool (e.g., Claude in Chrome) is available, it can be used instead.
+   `aitp-toolbar=off` hides the picker so it doesn't cover the variant. If the URL already has a query string, append the parameters with `&`. If a browser automation tool (e.g., Claude in Chrome) is available, it can be used instead.
 3. Read every screenshot and fix these problems before presenting:
    - horizontal overflow or clipped content on mobile
    - broken or overlapping layout at either width
@@ -170,15 +171,14 @@ Before refining or finalizing, ask whether they tuned any jigs; if so, have them
 
 Then offer three options:
 
-1. **Refine** — iterate on the chosen variant in the existing prototype page. Keep the variant picker structure (all variants, `data-aitd-variants` wrapper, and script tag) so the user can still compare.
+1. **Refine** — iterate on the chosen variant in the existing prototype page. Keep the variant picker structure (all variants, `data-aitp-variants` wrapper, and script tag) so the user can still compare.
 
-2. **Explore round** — go deeper in the chosen direction. Keep the chosen variant as `data-aitd-variant="1"` (same label) and replace the others with new variants that vary *within* its direction: same layout family, different density, emphasis, or tone. Print a new variant plan first. Repeat until the user is ready to finalize.
+2. **Explore round** — go deeper in the chosen direction. Keep the chosen variant as `data-aitp-variant="1"` (same label) and replace the others with new variants that vary *within* its direction: same layout family, different density, emphasis, or tone. Print a new variant plan first. Repeat until the user is ready to finalize.
 
 3. **Finalize** — extract only the chosen variant into a clean, standalone component/page:
    1. Remove all variants except the chosen one
-   2. Remove the `data-aitd-variants` wrapper element (keep its children)
-   3. Remove all `data-aitd-*` attributes (including `data-aitd-jigs`) from the remaining markup, after writing any pasted jig values into the code. Keep the custom properties if they read well as component tokens; otherwise inline them as plain values
-   4. Remove the variant picker script tag (`prototype.min.js`)
-   5. If the project uses a CSP header, remind the user to remove `https://ai-to-design.com` from `script-src`
-   6. If the prototype lived in a dedicated prototype route, move the chosen variant into a real component in the project's component folder, render it where the user wants it, and delete the prototype route file (and any now-empty `prototype/` directory)
-   7. **Verify**: search the project for any remaining `data-aitd`, `ai-to-design.com`, or prototype-route references — report and remove any found before declaring finalization complete
+   2. Remove the `data-aitp-variants` wrapper element (keep its children)
+   3. Remove all `data-aitp-*` attributes (including `data-aitp-jigs`) from the remaining markup, after writing any pasted jig values into the code. Keep the custom properties if they read well as component tokens; otherwise inline them as plain values
+   4. Remove the variant picker script tag and delete the copied `aitp-prototype.min.js`
+   5. If the prototype lived in a dedicated prototype route, move the chosen variant into a real component in the project's component folder, render it where the user wants it, and delete the prototype route file (and any now-empty `prototype/` directory)
+   6. **Verify**: search the project for any remaining `data-aitp`, `aitp-prototype.min.js`, or prototype-route references — report and remove any found before declaring finalization complete

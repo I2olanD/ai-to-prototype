@@ -1,21 +1,25 @@
-# ai.to.prototype
+# ai-to-prototype
 
 A toolkit for AI-assisted UI design - concept work, design-token extraction, and rapid component prototyping with an in-browser variant picker.
 
-Ships as a Claude Code / OpenCode plugin bundling three skills, plus a standalone CLI for design-token extraction.
+Ships as a Claude Code / OpenCode plugin bundling three skills. The design-token extractor CLI ships inside the `extract-tokens` skill and can also be run on its own.
 
 ## Quick Start
 
 Get from zero to a token file in about 60 seconds.
 
 ```bash
-# 1. Install the CLI (Node.js >= 18 required)
-npm i -g @ai.to.design/design-token-extractor
+# 1. Install Playwright next to the bundled CLI (Node.js >= 18 required)
+cd plugin/skills/extract-tokens/scripts
+npm install --no-package-lock
 
 # 2. Install the headless browser (one-time, ~200 MB)
-npx playwright install chromium
+node node_modules/playwright/cli.js install chromium
 
-# 3. Extract tokens from any public site
+# 3. Make the CLI callable by name
+alias design-token-extractor="node $PWD/design-token-extractor.js"
+
+# 4. Extract tokens from any public site
 design-token-extractor extract https://example.com --out tokens.json
 ```
 
@@ -35,21 +39,21 @@ See [Example Outputs](#example-outputs) for what that file contains, and [Troubl
 
 ### CLI (`packages/design-token-extractor`)
 
-A standalone Node CLI (`design-token-extractor`) that produces a W3C DTCG-compatible token set from any public website or local HTML file. The `extract-tokens` skill wraps it; you can also use it directly. See [`packages/design-token-extractor/README.md`](packages/design-token-extractor/README.md).
+A Node CLI (`design-token-extractor`) that produces a W3C DTCG-compatible token set from any public website or local HTML file. It is built into `plugin/skills/extract-tokens/scripts/design-token-extractor.js`; the `extract-tokens` skill runs it from there, and you can also run it directly. Playwright is not bundled and is installed next to it on first use. See [`packages/design-token-extractor/README.md`](packages/design-token-extractor/README.md).
 
 ## Install
 
 ### Quick Install
 
 ```bash
-npx skills add I2olanD/ai.to.prototype
+npx skills add I2olanD/ai-to-prototype
 ```
 
 ### Alternative Install
 
 ```bash
-git clone https://github.com/I2olanD/ai.to.prototype.git
-cd ai.to.prototype
+git clone https://github.com/I2olanD/ai-to-prototype.git
+cd ai-to-prototype
 ./install.sh
 ```
 
@@ -60,7 +64,7 @@ Auto-detects Claude Code and OpenCode, installs for all found tools.
 #### Claude Code
 
 ```bash
-claude plugin marketplace add I2olanD/ai.to.prototype
+claude plugin marketplace add I2olanD/ai-to-prototype
 claude plugin install ai-to-prototype@ai-to-prototype
 ```
 
@@ -78,16 +82,23 @@ Copy the skill folders you want from `plugin/skills/` into one of OpenCode's [sk
 ~/.config/opencode/skills/<skill-name>/
 ```
 
-Each skill folder must contain `SKILL.md`; `prototype` and `application-design-concept` also include a `references/` subfolder that must be copied alongside.
+Each skill folder must contain `SKILL.md`; `prototype` and `application-design-concept` also include a `references/` subfolder, and `prototype` and `extract-tokens` a `scripts/` subfolder, that must be copied alongside.
 
 ### CLI (standalone)
 
 ```bash
-npm i -g @ai.to.design/design-token-extractor
-npx playwright install chromium
+# 1. Install Playwright next to the bundled CLI (Node.js >= 18 required)
+cd plugin/skills/extract-tokens/scripts
+npm install --no-package-lock
+
+# 2. Install the headless browser (one-time, ~200 MB)
+node node_modules/playwright/cli.js install chromium
+
+# 3. Make the CLI callable by name
+alias design-token-extractor="node $PWD/design-token-extractor.js"
 ```
 
-The `extract-tokens` skill will fall back to `npx @ai.to.design/design-token-extractor` if the CLI is not installed globally.
+The `extract-tokens` skill runs the same file from its installed skill folder and asks before installing Playwright there on first use.
 
 ## Usage
 
@@ -110,7 +121,7 @@ What it does:
 5. Screenshots every variant at mobile and desktop width (via Playwright, when available) and fixes layout problems before handing over
 6. Lets you refine the winner, run an explore round of new variants within its direction, or finalize: extract just that variant into a real component and strip all picker scaffolding and the prototype route
 
-The picker remembers your selection across reloads, and `?aitd=<n>` opens variant `n` directly.
+The picker remembers your selection across reloads, and `?aitp=<n>` opens variant `n` directly.
 
 ### `/extract-tokens` - pull a design token set
 
@@ -223,7 +234,7 @@ The CLI uses these exit codes: `0` success, `1` user error (bad flag, URL, or fi
 
 | Symptom | Fix |
 |---------|-----|
-| Browser error or "Executable doesn't exist" on first run | Run `npx playwright install chromium` (the most common first-run miss). |
+| Browser error or "Executable doesn't exist" on first run | Run `node node_modules/playwright/cli.js install chromium` in the skill's `scripts/` folder (the most common first-run miss). |
 | "Extraction timed out after 60s" | Raise the limit with `--timeout 120`, or use `--file` on a saved page. |
 | "Refusing to navigate to private host ..." | Add `--allow-private-hosts` for localhost or internal IPs. |
 | Site blocks headless browsers or needs login | Save the page and use `--file ./page.html`. |
@@ -237,11 +248,11 @@ Planned for v2 (not yet implemented, alongside the current v1 limitations):
 - `--fast` static-only mode: skip the Chromium download for simple static pages (the flag is accepted today but warns and falls back to the headless renderer).
 - `--user-agent` override: currently reserved and ignored.
 
-Both packages (`design-token-extractor` and `prototype`) release in lockstep at the same version.
+Both packages (`design-token-extractor` and `prototype`) are built into the plugin and carry the same version.
 
 ## Security
 
-The `/prototype` variant picker script is loaded from a versioned URL (`https://ai-to-design.com/runtime/<version>/prototype.min.js`) with a Subresource Integrity hash. If your project uses a Content Security Policy, add `https://ai-to-design.com` to `script-src` while prototyping. Remove it after finalizing your chosen variant.
+The `/prototype` variant picker script ships with the skill (`plugin/skills/prototype/scripts/prototype.min.js`). The skill copies it into your project's static directory while you prototype and deletes it when you finalize your chosen variant. Nothing is loaded from a third-party host.
 
 See [SECURITY.md](SECURITY.md) for the vulnerability disclosure policy.
 

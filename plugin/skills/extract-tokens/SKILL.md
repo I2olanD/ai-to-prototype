@@ -1,12 +1,12 @@
 ---
 name: extract-tokens
-description: Extract design tokens (colors, typography, spacing, shadows, etc.) from any public URL or local HTML file into a W3C DTCG JSON file. Uses the `design-token-extractor` CLI under headless Chromium. Useful before running `/prototype` against a reference site, or for auditing your own design system.
+description: Extract design tokens (colors, typography, spacing, shadows, etc.) from any public URL or local HTML file into a W3C DTCG JSON file. Uses the bundled `design-token-extractor` CLI under headless Chromium. Useful before running `/prototype` against a reference site, or for auditing your own design system.
 user-invocable: true
 argument-hint: "[url | --file path] [--format json|css|js|md] [--out path] [--min-confidence 0..1] [--theme auto|light|dark]"
 license: MIT
 metadata:
   contract-version: "1.0"
-  author: ai.to.design
+  author: ai-to-prototype
 ---
 
 # Extract Tokens
@@ -24,34 +24,40 @@ Extract design tokens from a rendered page (URL or local HTML file) and write th
 
 ## Pre-flight
 
-**Check the CLI is available** before doing anything else. Run exactly one of:
+The CLI ships with this skill at `scripts/design-token-extractor.js` (relative to this skill's directory; if it is not known, find the file by searching for `skills/extract-tokens/scripts/design-token-extractor.js`). It needs Node.js >= 18 and Playwright, which is not shipped with the skill.
+
+**Check that Playwright is installed** in the skill's `scripts/` folder before doing anything else:
 
 ```bash
-command -v design-token-extractor >/dev/null 2>&1 && echo installed || echo missing
+SCRIPTS="<skill directory>/scripts"
+test -d "$SCRIPTS/node_modules/playwright" && echo installed || echo missing
 ```
 
 - If `installed`: proceed.
-- If `missing`: prefer `npx @ai.to.design/design-token-extractor` for the invocation (no install required). On first run `npx` will fetch the package. Also remind the user that Playwright's Chromium must be installed once:
+- If `missing`: tell the user that the first run downloads Playwright from npm and Chromium (~200 MB, one-time), and ask before running:
 
   ```bash
-  npx playwright install chromium
+  npm install --prefix "$SCRIPTS" --no-package-lock --no-audit --no-fund
+  node "$SCRIPTS/node_modules/playwright/cli.js" install chromium
   ```
 
-**Never** silently `npm install -g` on the user's machine. If they want it installed globally, tell them the command and let them run it.
+  `scripts/package.json` pins the Playwright version the CLI was built against. Use its own `cli.js` for the Chromium install, so the browser matches that version.
+
+**Never** install anything globally (`npm install -g`) on the user's machine.
 
 ## Invocation
 
-Build a single `design-token-extractor extract ...` (or `npx @ai.to.design/design-token-extractor extract ...`) command with the provided flags. Default output directory is `.design-tokens/` at the project root.
+Build a single `node "$SCRIPTS/design-token-extractor.js" extract ...` command with the provided flags. Default output directory is `.design-tokens/` at the project root.
 
 ```bash
 # URL, JSON (default)
-npx @ai.to.design/design-token-extractor extract https://example.com --out .design-tokens/tokens.json
+node "$SCRIPTS/design-token-extractor.js" extract https://example.com --out .design-tokens/tokens.json
 
 # Local file, CSS vars
-npx @ai.to.design/design-token-extractor extract --file ./reference.html --format css --out .design-tokens/tokens.css
+node "$SCRIPTS/design-token-extractor.js" extract --file ./reference.html --format css --out .design-tokens/tokens.css
 
 # Dark theme only, filter low-confidence
-npx @ai.to.design/design-token-extractor extract https://example.com --theme dark --min-confidence 0.5 --out .design-tokens/tokens.dark.json
+node "$SCRIPTS/design-token-extractor.js" extract https://example.com --theme dark --min-confidence 0.5 --out .design-tokens/tokens.dark.json
 ```
 
 **Create the output directory** before running if `--out` points to a subdir that doesn't exist:
@@ -109,7 +115,7 @@ Each token has:
 | `Only http:// or https://` | unsupported scheme                  | Use http(s) URL or `--file` for local                        |
 | `requires authentication`  | 401/403 auth wall                   | Save the rendered page locally, then `--file`                |
 | `timed out after`          | slow site                           | Retry with `--timeout 120`, or save locally and use `--file` |
-| `Renderer crashed`         | Playwright / Chromium issue         | Re-run `npx playwright install chromium`, retry              |
+| `Renderer crashed`         | Playwright / Chromium issue         | Re-run `node "$SCRIPTS/node_modules/playwright/cli.js" install chromium`, retry |
 | `ENEEDAUTH` / `EOTP`       | user tried `npm publish` (not this) | Out of scope                                                 |
 
 ## Relation to `/prototype`

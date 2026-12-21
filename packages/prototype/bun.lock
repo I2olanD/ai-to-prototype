@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@ai.to.design/prototype",
+      "name": "@ai-to-prototype/prototype",
       "devDependencies": {
         "@biomejs/biome": "^2.5.2",
         "jsdom": "^29.0.2",

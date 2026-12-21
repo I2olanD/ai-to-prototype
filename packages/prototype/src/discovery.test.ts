@@ -13,9 +13,9 @@ describe("discoverVariantGroups", () => {
 
   it("discovers a single group with multiple variants", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="Minimal">Content A</div>
-        <div data-aitd-variant="2" data-aitd-label="Bold">Content B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="Minimal">Content A</div>
+        <div data-aitp-variant="2" data-aitp-label="Bold">Content B</div>
       </div>
     `;
 
@@ -29,13 +29,13 @@ describe("discoverVariantGroups", () => {
 
   it("discovers multiple independent groups", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="Hero A">...</div>
-        <div data-aitd-variant="2" data-aitd-label="Hero B">...</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="Hero A">...</div>
+        <div data-aitp-variant="2" data-aitp-label="Hero B">...</div>
       </div>
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="Footer A">...</div>
-        <div data-aitd-variant="2" data-aitd-label="Footer B">...</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="Footer A">...</div>
+        <div data-aitp-variant="2" data-aitp-label="Footer B">...</div>
       </div>
     `;
 
@@ -44,11 +44,11 @@ describe("discoverVariantGroups", () => {
     expect(groups).toHaveLength(2);
   });
 
-  it("falls back to Variant N label when data-aitd-label is missing", () => {
+  it("falls back to Variant N label when data-aitp-label is missing", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1">Content A</div>
-        <div data-aitd-variant="2">Content B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1">Content A</div>
+        <div data-aitp-variant="2">Content B</div>
       </div>
     `;
 
@@ -60,9 +60,9 @@ describe("discoverVariantGroups", () => {
 
   it("parses the optional description attribute", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="Minimal" data-aitd-description="Simple layout">Content A</div>
-        <div data-aitd-variant="2" data-aitd-label="Bold">Content B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="Minimal" data-aitp-description="Simple layout">Content A</div>
+        <div data-aitp-variant="2" data-aitp-label="Bold">Content B</div>
       </div>
     `;
 
@@ -72,12 +72,12 @@ describe("discoverVariantGroups", () => {
     expect(groups[0].variants[1].description).toBeNull();
   });
 
-  it("ignores children without data-aitd-variant", () => {
+  it("ignores children without data-aitp-variant", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="One">Content A</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="One">Content A</div>
         <div class="not-a-variant">Ignored</div>
-        <div data-aitd-variant="2" data-aitd-label="Two">Content B</div>
+        <div data-aitp-variant="2" data-aitp-label="Two">Content B</div>
       </div>
     `;
 
@@ -88,10 +88,10 @@ describe("discoverVariantGroups", () => {
 
   it("sorts variants by index", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="3" data-aitd-label="Third">C</div>
-        <div data-aitd-variant="1" data-aitd-label="First">A</div>
-        <div data-aitd-variant="2" data-aitd-label="Second">B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="3" data-aitp-label="Third">C</div>
+        <div data-aitp-variant="1" data-aitp-label="First">A</div>
+        <div data-aitp-variant="2" data-aitp-label="Second">B</div>
       </div>
     `;
 
@@ -102,11 +102,11 @@ describe("discoverVariantGroups", () => {
     expect(groups[0].variants[2].label).toBe("Third");
   });
 
-  it("uses data-aitd-variants value as group id when present", () => {
+  it("uses data-aitp-variants value as group id when present", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants="hero-section">
-        <div data-aitd-variant="1" data-aitd-label="A">A</div>
-        <div data-aitd-variant="2" data-aitd-label="B">B</div>
+      <div data-aitp-variants="hero-section">
+        <div data-aitp-variant="1" data-aitp-label="A">A</div>
+        <div data-aitp-variant="2" data-aitp-label="B">B</div>
       </div>
     `;
 
@@ -115,11 +115,11 @@ describe("discoverVariantGroups", () => {
     expect(groups[0].id).toBe("hero-section");
   });
 
-  it("auto-generates group id when data-aitd-variants has no value", () => {
+  it("auto-generates group id when data-aitp-variants has no value", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="A">A</div>
-        <div data-aitd-variant="2" data-aitd-label="B">B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="A">A</div>
+        <div data-aitp-variant="2" data-aitp-label="B">B</div>
       </div>
     `;
 
@@ -131,9 +131,9 @@ describe("discoverVariantGroups", () => {
 
   it("sets activeIndex to 0", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="A">A</div>
-        <div data-aitd-variant="2" data-aitd-label="B">B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="A">A</div>
+        <div data-aitp-variant="2" data-aitp-label="B">B</div>
       </div>
     `;
 
@@ -142,11 +142,11 @@ describe("discoverVariantGroups", () => {
     expect(groups[0].activeIndex).toBe(0);
   });
 
-  it("parses data-aitd-jigs into custom property names", () => {
+  it("parses data-aitp-jigs into custom property names", () => {
     document.body.innerHTML = `
-      <div data-aitd-variants>
-        <div data-aitd-variant="1" data-aitd-label="A" data-aitd-jigs="--v1-dur, --v1-accent bogus">A</div>
-        <div data-aitd-variant="2" data-aitd-label="B">B</div>
+      <div data-aitp-variants>
+        <div data-aitp-variant="1" data-aitp-label="A" data-aitp-jigs="--v1-dur, --v1-accent bogus">A</div>
+        <div data-aitp-variant="2" data-aitp-label="B">B</div>
       </div>
     `;
     const [group] = discoverVariantGroups();
