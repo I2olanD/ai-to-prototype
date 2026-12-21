@@ -40,6 +40,8 @@ node ../../plugin/skills/extract-tokens/scripts/design-token-extractor.js extrac
 
 CI (`.github/workflows/release.yml`) gates only on `bun run test` for both packages — lint and typecheck are local-only, so run them yourself before pushing.
 
+On pull requests, `.github/workflows/bundles.yml` rebuilds both bundles and fails if they differ from the committed files in `plugin/skills/*/scripts`. The build is deterministic with `--frozen-lockfile`, so a failure means a source change was committed without its rebuilt bundle.
+
 ## Release: fully automatic on push to `main`
 
 Every non-`[skip ci]` push to `main` runs the release job, which:
